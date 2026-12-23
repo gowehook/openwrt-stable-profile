@@ -1,0 +1,37 @@
+# =============================================================================
+# modules.txt - modul kernel EKSTERNAL (out-of-tree) yang ikut di-compile
+# =============================================================================
+# Dibangun setelah kernel OPHUB selesai dikompilasi, memakai toolchain & source tree
+# yang sama, lalu dimasukkan ke modules-<versi>.tar.gz (folder kernel/extra/<nama>/).
+# Hasilnya otomatis ikut ke image OpenWrt dan release kernel.
+#
+# Format (satu modul per baris; di input `kernel_modules_extra` dipisah dengan ';'):
+#   nama | sumber | ref | subdir | make_args | autoload | patches | kernel
+#
+#   nama       nama proyek (huruf/angka . _ -)
+#   sumber     URL git (https/git/ssh)  ATAU  local:config/kernel/external/<folder>
+#   ref        opsional: branch / tag / commit SHA
+#   subdir     opsional: sub-folder tempat Makefile berada (mis. src)
+#   make_args  opsional: argumen make, pisah spasi (mis. KCFLAGS=-Wno-error). Token khusus:
+#              `@native` = jalankan Makefile proyek sendiri (bukan kbuild M=)
+#              `@ksrc=NAMA` = symlink NAMA di folder modul ke source tree kernel
+#              Driver vendor (Realtek rtl8189fs / 8821cu / r8125 ...) sering hanya membuat objek bila
+#              CONFIG_<CHIP>=m diberikan; builder mendeteksinya otomatis (obj-$(CONFIG_<CHIP>)) dan,
+#              bila kbuild tetap tidak menghasilkan .ko, mencoba Makefile proyek (native) sebagai cadangan.
+#   autoload   yes (default) / no -> tulis nama .ko ke /etc/modules.d/80-ext-<nama>
+#   patches    opsional: patch untuk SOURCE MODUL, dipisah spasi, bentuk [SYARAT:]https://... atau
+#              [SYARAT:]local:path.patch ; SYARAT versi kernel mis. >=6.12.101  <6.13  >=6.1&<6.12
+#   kernel     opsional: syarat versi kernel agar modul dibangun (mis. =6.12 atau <6.18)
+#
+# Singkatan:  nama=URL[@ref]
+# Panduan lengkap (patch, syarat versi, contoh, checklist): docs/EXTERNAL-MODULES.md
+# =============================================================================
+
+# [1] OpenAppFilter (OAF) - KCFLAGS=-Wno-error mencegah kegagalan -Werror=missing-prototypes di GCC 14/15.
+oaf | https://github.com/destan19/OpenAppFilter.git | master | oaf/src | KCFLAGS=-Wno-error | no
+
+# [2] AmneziaWG - @native @ksrc=kernel. Catatan: jika compile 6.18.y gagal (API timer berubah),
+#     batasi kolom kernel menjadi `=6.12` atau jalankan workflow dengan module_failure=skip.
+amneziawg | https://github.com/amnezia-vpn/amneziawg-linux-kernel-module.git | | src | @native @ksrc=kernel | no
+
+rtl8189fs | https://github.com/elsangithub/Driver_rtl8189fs_for_HG680P_Wifion.git | main | | CONFIG_RTL8189FS=m KCFLAGS=-Wno-error | no | >=5.12.0:https://gist.githubusercontent.com/gowehook/94edb4ddba1caa3c634ea2c658a0ea0c/raw/0001-fix-del-virtual-intf-deadlock.patch
