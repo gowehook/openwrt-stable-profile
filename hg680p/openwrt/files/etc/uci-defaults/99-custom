@@ -12,4 +12,20 @@ uci set system.@system[0].zonename='Asia/Jakarta'
 uci set system.@system[0].hostname='HG680P'
 uci commit system
 
+# LAN
+uci set network.wan.device='eth0'
+uci set network.wan6.device='eth0'
+uci set network.@device[0].ports='eth1'
+uci commit network
+
+# Firewall
+uci set firewall.@zone[1].input='ACCEPT'
+uci commit firewall
+
+# Wireless
+uci set wireless.radio0.disabled='0'
+uci set wireless.default_radio0.disabled='0'
+uci set wireless.default_radio0.ssid='HG680P'
+uci commit wireless
+
 exit 0
