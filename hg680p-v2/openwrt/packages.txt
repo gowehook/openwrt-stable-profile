@@ -1,0 +1,15 @@
+kmod-zram
+kmod-zram zram-swap
+luci-app-oaf
+amneziawg-tools luci-proto-amneziawg
+luci-theme-vantage
+luci-app-vantage luci-app-vantage-traffic luci-app-vantage-aps
+openssh-sftp-server
+luci-app-nlbwmon
+luci-app-sqm
+luci-app-banip
+mtr-nojson
+bind-dig
+tcpdump
+speedtest-go
+luci-app-adblock
