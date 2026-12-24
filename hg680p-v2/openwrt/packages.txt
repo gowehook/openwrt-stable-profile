@@ -9,7 +9,6 @@ luci-app-nlbwmon
 luci-app-sqm
 luci-app-banip
 mtr-nojson
-bind-dig
 tcpdump
 speedtest-go
 luci-app-adblock
