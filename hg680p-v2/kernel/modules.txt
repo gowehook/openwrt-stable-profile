@@ -34,4 +34,6 @@ oaf | https://github.com/destan19/OpenAppFilter.git | master | oaf/src | KCFLAGS
 #     batasi kolom kernel menjadi `=6.12` atau jalankan workflow dengan module_failure=skip.
 amneziawg | https://github.com/amnezia-vpn/amneziawg-linux-kernel-module.git | | src | @native @ksrc=kernel | no
 
-rtl8189fs | https://github.com/elsangithub/Driver_rtl8189fs_for_HG680P_Wifion.git | main | | CONFIG_RTL8189FS=m KCFLAGS=-Wno-error | no | >=5.12.0:https://gist.githubusercontent.com/gowehook/94edb4ddba1caa3c634ea2c658a0ea0c/raw/0001-fix-del-virtual-intf-deadlock.patch
+# rtl8189fs | https://github.com/elsangithub/Driver_rtl8189fs_for_HG680P_Wifion.git | main | | CONFIG_RTL8189FS=m KCFLAGS=-Wno-error | no | >=5.12.0:https://gist.githubusercontent.com/gowehook/94edb4ddba1caa3c634ea2c658a0ea0c/raw/0001-fix-del-virtual-intf-deadlock.patch
+# rtl8189fs | https://github.com/jwrdegoede/rtl8189ES_linux.git | rtl8189fs | | CONFIG_RTL8189FS=m KCFLAGS=-Wno-error | no | >=5.12.0:https://gist.githubusercontent.com/gowehook/94edb4ddba1caa3c634ea2c658a0ea0c/raw/0001-fix-del-virtual-intf-deadlock.patch
+rtl8189fs | https://github.com/jwrdegoede/rtl8189ES_linux.git | rtl8189fs | | CONFIG_RTL8189FS=m KCFLAGS=-Wno-error | no | >=5.12.0:https://gist.githubusercontent.com/gowehook/94edb4ddba1caa3c634ea2c658a0ea0c/raw/0001-fix-del-virtual-intf-deadlock.patch https://gist.githubusercontent.com/gowehook/raw/734649696e0ee3ba15774cf78364e753eb878943/900-rtl8189fs-dynamic-netdev.patch
