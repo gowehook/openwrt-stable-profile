@@ -1,4 +1,9 @@
-kmod-zram
+# --- [H] OpenGFW (source disiapkan oleh diy-part1.sh) ------------------------
+opengfw luci-app-opengfw ip-full ca-bundle
+kmod-nft-queue kmod-nfnetlink-queue kmod-nf-conntrack-netlink
+# -----------------------------------------------------------------------------
+#kmod-sched-ctinfo kmod-sched-connmark
+
 kmod-zram zram-swap
 luci-app-oaf
 amneziawg-tools luci-proto-amneziawg
@@ -11,4 +16,4 @@ luci-app-banip
 mtr-nojson
 tcpdump
 speedtest-go
-luci-app-adblock
+luci-app-adblock-fast
