@@ -16,4 +16,4 @@ luci-app-banip
 mtr-nojson
 tcpdump
 speedtest-go
-luci-app-adblock-fast
+luci-app-adblock-fast coreutils-sort
